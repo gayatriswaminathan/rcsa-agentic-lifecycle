@@ -10,6 +10,12 @@ A central orchestrator agent manages seven specialist sub-agents across the full
 
 ![RCSA agentic lifecycle architecture](docs/images/architecture.svg)
 
+### Enterprise deployment view
+
+The prototype reads local JSON; in an enterprise deployment those files are stand-ins for the GRC platform. Archer stays the system of record — agents read scope from it, write results to a staging application, and humans promote records inside Archer itself:
+
+![Enterprise deployment and Archer integration](docs/images/enterprise-integration.svg)
+
 Each stage pauses for human validation, mirroring how a second-line operational-risk function actually challenges a first-line self-assessment:
 
 | Stage | Agent | Human validates |
