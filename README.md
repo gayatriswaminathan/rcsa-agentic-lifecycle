@@ -4,7 +4,23 @@ An autonomous, multi-agent **Risk and Control Self-Assessment (RCSA)** workflow 
 
 A central orchestrator agent manages seven specialist sub-agents across the full RCSA lifecycle: risk identification, control mapping, inherent and residual scoring, issue triggering, insight synthesis, and continuous monitoring. Every stage ends at a **human validation point**, and every score comes from a **deterministic, auditable scoring engine** — the LLM reasons and explains; it never invents a number.
 
-> Domain scenario: single-family mortgage operations at a housing-finance enterprise (loan acquisition & automated underwriting, seller/servicer counterparty monitoring, MBS disclosure reporting, servicing transfer oversight). All data is synthetic.
+> **The example scenario:** a large mortgage company that buys home loans from banks and lenders. Four everyday business areas are assessed: checking that incoming loans meet standards, keeping an eye on the financial health of the lenders it buys from, publishing accurate monthly reports to investors, and making sure borrowers are protected when their loan servicing moves from one company to another. All names, numbers, and data are made up for the demo.
+
+## What it produces
+
+Every cycle ends with three artifacts — sample outputs from a real run are committed in [`output/`](output/):
+
+- **[The RCSA report](output/rcsa_report.md)** — a readable summary for a risk committee: the risk register with before/after-controls ratings, issues raised, warning-indicator status, and what to re-check next. *Start here.*
+- **[The assessment record](output/rcsa_assessment.json)** — the same results as structured data, ready to load into a GRC system.
+- **The audit log** (generated at run time) — every action the agents took, timestamped, for reviewers and auditors.
+
+A taste of the report:
+
+| Risk | Before controls | After controls | Outcome |
+|---|---|---|---|
+| Bad loan data from lenders | High (16) | Moderate (6.4) | mitigated by automated validation checks |
+| Disclosure batch failure | Moderate (8) | Moderate (8.0) | **issue raised** — backup process rated ineffective |
+| Late detection of a lender in financial trouble | Critical (15) | Moderate (6.0) | flagged for targeted re-review (rising watchlist) |
 
 ## Architecture
 
