@@ -1,4 +1,5 @@
 __pycache__/
+linkedin-post.md
 *.pyc
 output/audit_log.jsonl
 .DS_Store
