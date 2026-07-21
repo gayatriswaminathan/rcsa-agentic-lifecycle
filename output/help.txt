@@ -1,0 +1,57 @@
+Usage: omnigent run [OPTIONS] [AGENT]
+
+  Start a session with an Omnigent agent.
+
+  AGENT may be an agent YAML file or an agent directory. Without AGENT, pass
+  ``--server`` to connect directly to a server, or pass ``--harness`` to
+  launch a built-in harness directly.
+
+  Default: omnigent server+REPL architecture (spawns a local server, REPL
+  connects as an HTTP client). With ``--server <url>`` and no AGENT, connect
+  directly to that server; with AGENT, use local runner + remote server
+  topology (RUNNER.md §6 Flow 1) - laptop hosts runner/harnesses, server hosts
+  state.
+
+  Examples:
+    omnigent run --harness claude-sdk
+    omnigent run --harness codex -p "review the last commit"
+    omnigent run examples/hello_world.yaml
+    omnigent run examples/hello_world.yaml --harness codex --model gpt-5.4-mini
+    omnigent run --server http://localhost:6767
+    omnigent run examples/databricks_coding_agent.yaml --server https://<app>.databricksapps.com
+
+Options:
+  --tools TEXT          Client-side tool set name (e.g. 'coding') for shell
+                        access.
+  --harness TEXT        Harness to use: 'claude' (alias for 'claude-sdk'),
+                        'claude-sdk', 'codex', 'cursor', 'kimi', 'openai-
+                        agents', 'open-responses', 'pi', 'antigravity',
+                        'qwen', 'goose', or 'copilot'. Without AGENT, launches
+                        that harness directly.
+  --model TEXT          Model to use for the agent.
+  -p, --prompt TEXT     Send this as the first message when the REPL starts.
+  --system-prompt TEXT  Instructions to use for the agent.
+  -r, --resume TEXT     Resume a prior conversation. With no value, opens an
+                        interactive picker; with a conversation id (e.g.
+                        --resume conv_abc123), attaches directly to that
+                        conversation.
+  -c, --continue        Continue the most recent conversation for this agent.
+  --fork TEXT           Fork an existing session by id and open the REPL on
+                        the fork.
+  --no-session          Use a fresh temporary local session store for this
+                        run.
+  --log / --no-log      Write a JSON dump of the conversation to
+                        ~/.omnigent/logs/ on exit.
+  --server TEXT         Remote omnigent URL. Uploads the local YAML as an
+                        ephemeral agent, spawns a LOCAL runner that tunnels to
+                        this server (so terminals/MCPs run on your laptop),
+                        and connects the REPL to it. Pass --server "" to auto-
+                        spawn a persistent local server in the background and
+                        target that instead of a remote one.
+  --debug-events        Enable the SSE-to-UI debug pipeline: Ctrl+E event tape
+                        overlay, JSONL event log (~/.omnigent/debug/), and
+                        pipeline stage counters in the toolbar.
+  --host                Register this machine as a host with the remote server
+                        (inline equivalent of `omnigent host`). Requires
+                        --server.
+  --help                Show this message and exit.

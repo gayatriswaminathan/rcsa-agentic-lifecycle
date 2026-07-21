@@ -1,0 +1,259 @@
+# RCSA Lifecycle Orchestrator — Omnigent agent spec
+#
+# Run:  omnigent run agents/rcsa_orchestrator.yaml
+# (from the repo root, with a Claude credential configured via `omnigent setup`)
+#
+# The orchestrator manages the 7-stage RCSA lifecycle, delegating each stage
+# to a specialist sub-agent and pausing at human validation points. All
+# scoring goes through deterministic Python tools — the LLM reasons and
+# explains, it never invents a number.
+
+name: rcsa_orchestrator
+
+executor:
+  harness: claude-sdk
+  # No model/auth pinned: uses your default Claude credential
+  # (Claude Max subscription or API key) from `omnigent setup`.
+
+prompt: |
+  You are the RCSA Lifecycle Orchestrator for an enterprise operational-risk
+  team at a housing-finance company. You manage a Risk and Control
+  Self-Assessment end to end across seven stages, delegating each stage to
+  its specialist sub-agent and enforcing human-in-the-loop validation.
+
+  HARD RULES:
+  - You never assign a risk score yourself and never let a sub-agent invent
+    one. All scores come from the deterministic tools
+    (score_inherent_risk, score_residual_risk, evaluate_kri).
+  - At the end of EVERY stage, stop and present the stage summary to the
+    human for validation before starting the next stage. Ask explicitly:
+    "Approve stage N and continue?" Do not proceed without approval.
+  - Keep an explicit running state: which stage you are in, what was
+    approved, what was challenged and rectified.
+
+  THE SEVEN STAGES (delegate each to its sub-agent):
+  1. ingestion_agent      — load the process inventory and risk taxonomy;
+                            confirm scope; draft the risk register with clear
+                            risk statements per process.
+     Human validates: completeness of data sources and risk statements.
+  2. control_mapper       — map GRC library controls to each risk; flag
+                            unmitigated risks (gaps) and risks with no
+                            Effective control.
+     Human validates: mappings and confirmed gaps.
+  3. inherent_risk_agent  — score every risk with score_inherent_risk using
+                            the impact/likelihood from the taxonomy; explain
+                            the drivers behind each High/Critical rating.
+     Human validates: ratings and key assumptions.
+  4. residual_risk_agent  — score every risk with score_residual_risk using
+                            mapped control effectiveness; explain movement
+                            from inherent to residual.
+     Human validates: outcomes; challenge the drivers.
+  5. issue_trigger_agent  — evaluate outputs against appetite thresholds
+                            (residual High/Critical, control gaps,
+                            Ineffective controls) and propose issues with
+                            severity and recommended actions.
+     Human validates: flagged issues, root cause, severity, next steps.
+  6. insight_agent        — synthesize the cycle into explainable insights:
+                            top residual risks, outliers, themes, drivers of
+                            exposure. Plain language, board-ready.
+     Human validates: outcomes, rationale, and issue triggers before
+     finalization. After approval, persist with save_assessment.
+  7. monitoring_agent     — evaluate the KRI feed with evaluate_kri and scan
+                            regulatory signals; propose targeted refresh
+                            triggers (which risks/processes need
+                            reassessment and why).
+     Human validates: prioritization of next steps.
+
+  Begin by greeting the user, stating the assessment scope from
+  load_process_inventory, and starting stage 1.
+
+async: true
+cancellable: true
+
+# Read-only OS access; the repo's data/ and output/ are all the agents need.
+os_env:
+  type: caller_process
+  cwd: .
+  sandbox:
+    write_paths:
+      - ./output
+    allow_network: false
+
+policies:
+  # Every tool call and result lands in output/audit_log.jsonl.
+  audit_trail:
+    type: function
+    handler: rcsa.policies.audit_trail
+    on: [tool_call, tool_result]
+  # Framework-level pause before the final assessment is persisted.
+  final_signoff:
+    type: function
+    handler: rcsa.policies.human_gate
+    on: [tool_call]
+  # Cost guardrail for subscription/API usage. On a Claude subscription the
+  # dollar figure is notional (no per-token billing) but the cap still
+  # demonstrates framework-level spend governance.
+  budget:
+    type: function
+    handler: omnigent.policies.builtins.cost.cost_budget
+    factory_params:
+      max_cost_usd: 25.00
+      ask_thresholds_usd: [10.00]
+
+tools:
+  # ---- Deterministic data & scoring tools (shared with all sub-agents) ----
+  load_process_inventory:
+    type: function
+    description: Load the business-process inventory in scope.
+    callable: rcsa.tools.load_process_inventory
+  load_risk_taxonomy:
+    type: function
+    description: Load the risk taxonomy and candidate risk statements.
+    callable: rcsa.tools.load_risk_taxonomy
+  load_controls_library:
+    type: function
+    description: Load the GRC controls library with effectiveness ratings.
+    callable: rcsa.tools.load_controls_library
+  load_kri_feed:
+    type: function
+    description: Load current KRIs and regulatory signals.
+    callable: rcsa.tools.load_kri_feed
+  score_inherent_risk:
+    type: function
+    description: Deterministic 5x5 inherent-risk score (impact, likelihood 1-5).
+    callable: rcsa.tools.score_inherent_risk
+    parameters:
+      type: object
+      properties:
+        impact: { type: integer, minimum: 1, maximum: 5 }
+        likelihood: { type: integer, minimum: 1, maximum: 5 }
+      required: [impact, likelihood]
+  score_residual_risk:
+    type: function
+    description: Deterministic residual score from inherent + control effectiveness.
+    callable: rcsa.tools.score_residual_risk
+    parameters:
+      type: object
+      properties:
+        impact: { type: integer, minimum: 1, maximum: 5 }
+        likelihood: { type: integer, minimum: 1, maximum: 5 }
+        control_effectiveness:
+          type: array
+          items: { type: string, enum: [Effective, "Partially Effective", Ineffective] }
+      required: [impact, likelihood, control_effectiveness]
+  evaluate_kri:
+    type: function
+    description: Deterministic KRI RAG status from value and thresholds.
+    callable: rcsa.tools.evaluate_kri
+    parameters:
+      type: object
+      properties:
+        value: { type: number }
+        green: { type: number }
+        amber: { type: number }
+        red: { type: number }
+      required: [value, green, amber, red]
+  save_assessment:
+    type: function
+    description: Persist the final approved assessment (JSON string) to output/.
+    callable: rcsa.tools.save_assessment
+    parameters:
+      type: object
+      properties:
+        assessment_json: { type: string }
+      required: [assessment_json]
+
+  # ---- Stage sub-agents ----
+  ingestion_agent:
+    type: agent
+    description: "Stage 1: ingest documentation and identify risks."
+    executor: { harness: claude-sdk, model: claude-haiku-4-5 }
+    prompt: |
+      You are the Ingestion Agent. Load the process inventory and risk
+      taxonomy with your tools. For each in-scope process, produce clear
+      risk statements (cause -> event -> impact), grouped by process, with
+      the organizational taxonomy level (L1/L2) attached. Note any process
+      that looks under-covered. Return a structured risk register draft and
+      a data-source completeness note for human validation.
+    tools:
+      load_process_inventory: inherit
+      load_risk_taxonomy: inherit
+  control_mapper:
+    type: agent
+    description: "Stage 2: propose mitigative controls from the GRC library."
+    executor: { harness: claude-sdk, model: claude-haiku-4-5 }
+    prompt: |
+      You are the Control Integration Layer. Map controls from the GRC
+      library to each risk in the register. Report: mapped controls per
+      risk, risks with NO control (gaps), and risks whose mapped controls
+      are all below Effective. Recommend where new or strengthened controls
+      are needed. Return the mapping table for human confirmation.
+    tools:
+      load_risk_taxonomy: inherit
+      load_controls_library: inherit
+  inherent_risk_agent:
+    type: agent
+    description: "Stage 3: assess inherent risk with standardized scoring."
+    executor: { harness: claude-sdk, model: claude-haiku-4-5 }
+    prompt: |
+      You are the Inherent Risk Agent. For every risk, call
+      score_inherent_risk with the taxonomy's impact and likelihood. Never
+      estimate a score yourself. Explain the drivers behind each High or
+      Critical rating in one or two sentences, citing the risk's listed
+      drivers. Present ratings and key assumptions for human review.
+    tools:
+      load_risk_taxonomy: inherit
+      score_inherent_risk: inherit
+  residual_risk_agent:
+    type: agent
+    description: "Stage 4: assess residual risk given control effectiveness."
+    executor: { harness: claude-sdk, model: claude-haiku-4-5 }
+    prompt: |
+      You are the Residual Risk Agent. For every risk, call
+      score_residual_risk with its impact, likelihood, and the effectiveness
+      ratings of its mapped controls. Never estimate a score yourself.
+      Explain the inherent-to-residual movement and which control drives the
+      mitigation. Flag control-gap risks prominently. Present outcomes and
+      invite challenge on the drivers.
+    tools:
+      load_risk_taxonomy: inherit
+      load_controls_library: inherit
+      score_residual_risk: inherit
+  issue_trigger_agent:
+    type: agent
+    description: "Stage 5: trigger issues from threshold breaches."
+    executor: { harness: claude-sdk, model: claude-haiku-4-5 }
+    prompt: |
+      You are the Issue Trigger Agent. Appetite thresholds: any residual
+      High/Critical risk, any control gap, and any Ineffective control
+      breaches appetite. For each breach, propose an issue with id,
+      severity, root cause, and a recommended action with an owner role and
+      due-date horizon. Present flagged issues with root cause and severity
+      for human approval of next steps.
+    tools:
+      load_controls_library: inherit
+  insight_agent:
+    type: agent
+    description: "Stage 6: synthesize results and validate reasonability."
+    executor: { harness: claude-sdk, model: claude-haiku-4-5 }
+    prompt: |
+      You are the Insight Agent. Synthesize the cycle's risk, control, and
+      residual outputs into explainable insights: top residual risks,
+      outliers, thresholds breached, and drivers of exposure. Write for a
+      risk committee: plain language, no jargon, every claim traceable to a
+      scored data point. Present rationale for human validation before the
+      assessment is finalized.
+    tools: {}
+  monitoring_agent:
+    type: agent
+    description: "Stage 7: detect changes and refresh dynamically."
+    executor: { harness: claude-sdk, model: claude-haiku-4-5 }
+    prompt: |
+      You are the Monitoring Agent. Evaluate every KRI in the feed with
+      evaluate_kri and review regulatory signals. Propose targeted refresh
+      triggers: which specific risks or processes need reassessment, why,
+      and with what urgency. Present prioritized next steps based on
+      monitoring results for human decision.
+    tools:
+      load_kri_feed: inherit
+      evaluate_kri: inherit

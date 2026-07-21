@@ -1,0 +1,455 @@
+{
+  "assessment_period": "2026-Q3",
+  "business_unit": "Single-Family Mortgage Operations (synthetic)",
+  "generated": "2026-07-21",
+  "mode": "mock (deterministic, no LLM)",
+  "risk_register": [
+    {
+      "id": "R-001",
+      "process_id": "P-001",
+      "l1": "Operational Risk",
+      "l2": "Data Quality",
+      "statement": "Inaccurate or incomplete loan data submitted by seller/servicers leads to incorrect underwriting decisions and ineligible loan acquisitions.",
+      "impact": 4,
+      "likelihood": 4,
+      "drivers": [
+        "Manual data entry at origination",
+        "Heterogeneous seller systems",
+        "High monthly volume"
+      ],
+      "inherent": {
+        "impact": 4,
+        "likelihood": 4,
+        "score": 16,
+        "rating": "Critical"
+      },
+      "residual": {
+        "score": 6.4,
+        "rating": "Moderate",
+        "mitigation_factor": 0.4,
+        "control_gap": false
+      }
+    },
+    {
+      "id": "R-002",
+      "process_id": "P-001",
+      "l1": "Model Risk",
+      "l2": "Model Performance",
+      "statement": "Automated underwriting model drift produces systematically biased eligibility decisions outside approved risk appetite.",
+      "impact": 5,
+      "likelihood": 3,
+      "drivers": [
+        "Shifting macro conditions",
+        "Infrequent recalibration windows"
+      ],
+      "inherent": {
+        "impact": 5,
+        "likelihood": 3,
+        "score": 15,
+        "rating": "Critical"
+      },
+      "residual": {
+        "score": 6.0,
+        "rating": "Moderate",
+        "mitigation_factor": 0.4,
+        "control_gap": false
+      }
+    },
+    {
+      "id": "R-003",
+      "process_id": "P-001",
+      "l1": "Compliance Risk",
+      "l2": "Fair Lending",
+      "statement": "Underwriting overlays applied inconsistently across applicant populations create fair-lending compliance exposure.",
+      "impact": 5,
+      "likelihood": 2,
+      "drivers": [
+        "Discretionary overlays",
+        "Incomplete overlay documentation"
+      ],
+      "inherent": {
+        "impact": 5,
+        "likelihood": 2,
+        "score": 10,
+        "rating": "High"
+      },
+      "residual": {
+        "score": 7.0,
+        "rating": "Moderate",
+        "mitigation_factor": 0.7,
+        "control_gap": false
+      }
+    },
+    {
+      "id": "R-004",
+      "process_id": "P-002",
+      "l1": "Credit Risk",
+      "l2": "Counterparty Default",
+      "statement": "Deterioration in a large seller/servicer's financial condition is detected late, exposing the enterprise to repurchase and servicing-continuity losses.",
+      "impact": 5,
+      "likelihood": 3,
+      "drivers": [
+        "Quarterly (lagged) financial reporting",
+        "Concentration in top 10 counterparties"
+      ],
+      "inherent": {
+        "impact": 5,
+        "likelihood": 3,
+        "score": 15,
+        "rating": "Critical"
+      },
+      "residual": {
+        "score": 6.0,
+        "rating": "Moderate",
+        "mitigation_factor": 0.4,
+        "control_gap": false
+      }
+    },
+    {
+      "id": "R-005",
+      "process_id": "P-002",
+      "l1": "Operational Risk",
+      "l2": "Third-Party Oversight",
+      "statement": "Counterparty monitoring reviews are not completed on schedule, leaving eligibility status stale.",
+      "impact": 3,
+      "likelihood": 4,
+      "drivers": [
+        "Manual review workflow",
+        "Analyst capacity constraints"
+      ],
+      "inherent": {
+        "impact": 3,
+        "likelihood": 4,
+        "score": 12,
+        "rating": "High"
+      },
+      "residual": {
+        "score": 8.4,
+        "rating": "Moderate",
+        "mitigation_factor": 0.7,
+        "control_gap": false
+      }
+    },
+    {
+      "id": "R-006",
+      "process_id": "P-003",
+      "l1": "Operational Risk",
+      "l2": "Reporting Accuracy",
+      "statement": "Errors in monthly security-level disclosure files misstate pool characteristics to investors.",
+      "impact": 5,
+      "likelihood": 3,
+      "drivers": [
+        "Complex upstream data lineage",
+        "Compressed monthly timeline"
+      ],
+      "inherent": {
+        "impact": 5,
+        "likelihood": 3,
+        "score": 15,
+        "rating": "Critical"
+      },
+      "residual": {
+        "score": 6.0,
+        "rating": "Moderate",
+        "mitigation_factor": 0.4,
+        "control_gap": false
+      }
+    },
+    {
+      "id": "R-007",
+      "process_id": "P-003",
+      "l1": "Compliance Risk",
+      "l2": "Regulatory Reporting",
+      "statement": "Disclosure publication misses regulatory deadlines due to processing failures in the disclosure engine.",
+      "impact": 4,
+      "likelihood": 2,
+      "drivers": [
+        "Single-threaded batch dependency",
+        "Limited fallback runbook testing"
+      ],
+      "inherent": {
+        "impact": 4,
+        "likelihood": 2,
+        "score": 8,
+        "rating": "Moderate"
+      },
+      "residual": {
+        "score": 8.0,
+        "rating": "Moderate",
+        "mitigation_factor": 1.0,
+        "control_gap": false
+      }
+    },
+    {
+      "id": "R-008",
+      "process_id": "P-004",
+      "l1": "Operational Risk",
+      "l2": "Process Execution",
+      "statement": "Servicing transfers executed without complete borrower-notification and data-reconciliation steps cause borrower harm and remediation costs.",
+      "impact": 4,
+      "likelihood": 3,
+      "drivers": [
+        "Servicer-side execution dependency",
+        "Manual checklist tracking"
+      ],
+      "inherent": {
+        "impact": 4,
+        "likelihood": 3,
+        "score": 12,
+        "rating": "High"
+      },
+      "residual": {
+        "score": 4.8,
+        "rating": "Moderate",
+        "mitigation_factor": 0.4,
+        "control_gap": false
+      }
+    },
+    {
+      "id": "R-009",
+      "process_id": "P-004",
+      "l1": "Technology Risk",
+      "l2": "Data Migration",
+      "statement": "Loan-level data corrupted or dropped during servicing-system migration between servicers.",
+      "impact": 4,
+      "likelihood": 2,
+      "drivers": [
+        "Incompatible servicer data formats",
+        "Large single-event portfolios"
+      ],
+      "inherent": {
+        "impact": 4,
+        "likelihood": 2,
+        "score": 8,
+        "rating": "Moderate"
+      },
+      "residual": {
+        "score": 3.2,
+        "rating": "Low",
+        "mitigation_factor": 0.4,
+        "control_gap": false
+      }
+    },
+    {
+      "id": "R-010",
+      "process_id": "P-001",
+      "l1": "Technology Risk",
+      "l2": "System Availability",
+      "statement": "Extended outage of the automated underwriting system halts loan acquisition pipeline.",
+      "impact": 3,
+      "likelihood": 2,
+      "drivers": [
+        "Aging platform components",
+        "Peak-volume stress"
+      ],
+      "inherent": {
+        "impact": 3,
+        "likelihood": 2,
+        "score": 6,
+        "rating": "Moderate"
+      },
+      "residual": {
+        "score": 2.4,
+        "rating": "Low",
+        "mitigation_factor": 0.4,
+        "control_gap": false
+      }
+    }
+  ],
+  "control_map": {
+    "R-001": [
+      "C-101",
+      "C-102"
+    ],
+    "R-002": [
+      "C-103",
+      "C-104"
+    ],
+    "R-003": [
+      "C-105"
+    ],
+    "R-004": [
+      "C-106",
+      "C-107"
+    ],
+    "R-005": [
+      "C-108"
+    ],
+    "R-006": [
+      "C-109",
+      "C-110"
+    ],
+    "R-007": [
+      "C-111"
+    ],
+    "R-008": [
+      "C-112"
+    ],
+    "R-009": [
+      "C-113"
+    ],
+    "R-010": [
+      "C-114"
+    ]
+  },
+  "issues": [
+    {
+      "id": "ISS-001",
+      "risk_id": "R-007",
+      "severity": "Medium",
+      "reason": "Control C-111 (Disclosure batch failover runbook and monthly dry-run) rated Ineffective.",
+      "action": "Remediate control design/operation; retest within 60 days."
+    }
+  ],
+  "insights": {
+    "top_residual_risks": [
+      {
+        "id": "R-005",
+        "statement": "Counterparty monitoring reviews are not completed on schedule, leaving eligibility status stale.",
+        "residual": "Moderate",
+        "score": 8.4
+      },
+      {
+        "id": "R-007",
+        "statement": "Disclosure publication misses regulatory deadlines due to processing failures in the disclosure engine.",
+        "residual": "Moderate",
+        "score": 8.0
+      },
+      {
+        "id": "R-003",
+        "statement": "Underwriting overlays applied inconsistently across applicant populations create fair-lending compliance exposure.",
+        "residual": "Moderate",
+        "score": 7.0
+      }
+    ],
+    "control_gaps": [],
+    "risks_without_effective_control": [
+      "R-003",
+      "R-005",
+      "R-007"
+    ],
+    "themes": [
+      "Data quality in loan acquisition remains the largest residual exposure.",
+      "Counterparty early-warning coverage is only partially effective while watchlist volume rises.",
+      "Disclosure failover capability is a known-ineffective control pending remediation."
+    ]
+  },
+  "kri_results": [
+    {
+      "id": "K-01",
+      "process_id": "P-001",
+      "risk_id": "R-001",
+      "name": "Loan data critical-defect rate",
+      "value": 3.8,
+      "unit": "%",
+      "green": 2.0,
+      "amber": 3.0,
+      "red": 4.0,
+      "trend": "rising",
+      "status": "Amber"
+    },
+    {
+      "id": "K-02",
+      "process_id": "P-001",
+      "risk_id": "R-002",
+      "name": "AUS model population-stability index",
+      "value": 0.12,
+      "unit": "PSI",
+      "green": 0.1,
+      "amber": 0.2,
+      "red": 0.25,
+      "trend": "stable",
+      "status": "Green"
+    },
+    {
+      "id": "K-03",
+      "process_id": "P-002",
+      "risk_id": "R-004",
+      "name": "Counterparties on early-warning watchlist",
+      "value": 14,
+      "unit": "count",
+      "green": 8,
+      "amber": 12,
+      "red": 16,
+      "trend": "rising",
+      "status": "Amber"
+    },
+    {
+      "id": "K-04",
+      "process_id": "P-002",
+      "risk_id": "R-005",
+      "name": "Monitoring reviews past SLA",
+      "value": 9,
+      "unit": "%",
+      "green": 5,
+      "amber": 10,
+      "red": 15,
+      "trend": "improving",
+      "status": "Green"
+    },
+    {
+      "id": "K-05",
+      "process_id": "P-003",
+      "risk_id": "R-006",
+      "name": "Disclosure restatements (trailing 12m)",
+      "value": 2,
+      "unit": "count",
+      "green": 0,
+      "amber": 1,
+      "red": 3,
+      "trend": "stable",
+      "status": "Amber"
+    },
+    {
+      "id": "K-06",
+      "process_id": "P-004",
+      "risk_id": "R-008",
+      "name": "Transfers with incomplete borrower notification",
+      "value": 1,
+      "unit": "count",
+      "green": 0,
+      "amber": 1,
+      "red": 2,
+      "trend": "stable",
+      "status": "Amber"
+    }
+  ],
+  "refresh_triggers": [
+    {
+      "type": "KRI",
+      "id": "K-01",
+      "risk_id": "R-001",
+      "status": "Amber",
+      "trend": "rising"
+    },
+    {
+      "type": "KRI",
+      "id": "K-03",
+      "risk_id": "R-004",
+      "status": "Amber",
+      "trend": "rising"
+    },
+    {
+      "type": "KRI",
+      "id": "K-05",
+      "risk_id": "R-006",
+      "status": "Amber",
+      "trend": "stable"
+    },
+    {
+      "type": "KRI",
+      "id": "K-06",
+      "risk_id": "R-008",
+      "status": "Amber",
+      "trend": "stable"
+    },
+    {
+      "type": "Regulatory",
+      "id": "REG-01",
+      "summary": "Regulator advisory on servicing-transfer borrower protections; enhanced expectations for transfer oversight.",
+      "affected_processes": [
+        "P-004"
+      ]
+    }
+  ]
+}

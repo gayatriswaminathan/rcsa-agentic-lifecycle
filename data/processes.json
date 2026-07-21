@@ -1,0 +1,42 @@
+{
+  "business_unit": "Single-Family Mortgage Operations (synthetic)",
+  "assessment_period": "2026-Q3",
+  "processes": [
+    {
+      "id": "P-001",
+      "name": "Loan Acquisition & Automated Underwriting",
+      "description": "Intake of loans from seller/servicers, eligibility checks, and automated underwriting decisioning.",
+      "owner": "VP, Loan Acquisition",
+      "criticality": "High",
+      "systems": ["Automated Underwriting System", "Loan Delivery Portal"],
+      "volume_note": "~40k loans/month"
+    },
+    {
+      "id": "P-002",
+      "name": "Seller/Servicer Counterparty Monitoring",
+      "description": "Ongoing eligibility, financial-condition, and performance monitoring of approved seller/servicers.",
+      "owner": "Director, Counterparty Risk",
+      "criticality": "High",
+      "systems": ["Counterparty Risk Platform"],
+      "volume_note": "~1,100 active counterparties"
+    },
+    {
+      "id": "P-003",
+      "name": "MBS Disclosure & Investor Reporting",
+      "description": "Preparation and publication of monthly security-level disclosures and investor reports.",
+      "owner": "Director, Securities Operations",
+      "criticality": "High",
+      "systems": ["Disclosure Engine", "Investor Reporting Hub"],
+      "volume_note": "Monthly cycle, hard regulatory deadlines"
+    },
+    {
+      "id": "P-004",
+      "name": "Servicing Transfer Oversight",
+      "description": "Approval and oversight of servicing portfolio transfers between servicers, including borrower-impact controls.",
+      "owner": "VP, Servicing Oversight",
+      "criticality": "Medium",
+      "systems": ["Servicing Oversight Workbench"],
+      "volume_note": "~30 transfers/quarter"
+    }
+  ]
+}

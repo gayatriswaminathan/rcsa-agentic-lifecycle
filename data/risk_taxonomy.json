@@ -1,0 +1,106 @@
+{
+  "taxonomy_version": "2026.1",
+  "levels": ["L1 Risk Category", "L2 Risk Type"],
+  "risks": [
+    {
+      "id": "R-001",
+      "process_id": "P-001",
+      "l1": "Operational Risk",
+      "l2": "Data Quality",
+      "statement": "Inaccurate or incomplete loan data submitted by seller/servicers leads to incorrect underwriting decisions and ineligible loan acquisitions.",
+      "impact": 4,
+      "likelihood": 4,
+      "drivers": ["Manual data entry at origination", "Heterogeneous seller systems", "High monthly volume"]
+    },
+    {
+      "id": "R-002",
+      "process_id": "P-001",
+      "l1": "Model Risk",
+      "l2": "Model Performance",
+      "statement": "Automated underwriting model drift produces systematically biased eligibility decisions outside approved risk appetite.",
+      "impact": 5,
+      "likelihood": 3,
+      "drivers": ["Shifting macro conditions", "Infrequent recalibration windows"]
+    },
+    {
+      "id": "R-003",
+      "process_id": "P-001",
+      "l1": "Compliance Risk",
+      "l2": "Fair Lending",
+      "statement": "Underwriting overlays applied inconsistently across applicant populations create fair-lending compliance exposure.",
+      "impact": 5,
+      "likelihood": 2,
+      "drivers": ["Discretionary overlays", "Incomplete overlay documentation"]
+    },
+    {
+      "id": "R-004",
+      "process_id": "P-002",
+      "l1": "Credit Risk",
+      "l2": "Counterparty Default",
+      "statement": "Deterioration in a large seller/servicer's financial condition is detected late, exposing the enterprise to repurchase and servicing-continuity losses.",
+      "impact": 5,
+      "likelihood": 3,
+      "drivers": ["Quarterly (lagged) financial reporting", "Concentration in top 10 counterparties"]
+    },
+    {
+      "id": "R-005",
+      "process_id": "P-002",
+      "l1": "Operational Risk",
+      "l2": "Third-Party Oversight",
+      "statement": "Counterparty monitoring reviews are not completed on schedule, leaving eligibility status stale.",
+      "impact": 3,
+      "likelihood": 4,
+      "drivers": ["Manual review workflow", "Analyst capacity constraints"]
+    },
+    {
+      "id": "R-006",
+      "process_id": "P-003",
+      "l1": "Operational Risk",
+      "l2": "Reporting Accuracy",
+      "statement": "Errors in monthly security-level disclosure files misstate pool characteristics to investors.",
+      "impact": 5,
+      "likelihood": 3,
+      "drivers": ["Complex upstream data lineage", "Compressed monthly timeline"]
+    },
+    {
+      "id": "R-007",
+      "process_id": "P-003",
+      "l1": "Compliance Risk",
+      "l2": "Regulatory Reporting",
+      "statement": "Disclosure publication misses regulatory deadlines due to processing failures in the disclosure engine.",
+      "impact": 4,
+      "likelihood": 2,
+      "drivers": ["Single-threaded batch dependency", "Limited fallback runbook testing"]
+    },
+    {
+      "id": "R-008",
+      "process_id": "P-004",
+      "l1": "Operational Risk",
+      "l2": "Process Execution",
+      "statement": "Servicing transfers executed without complete borrower-notification and data-reconciliation steps cause borrower harm and remediation costs.",
+      "impact": 4,
+      "likelihood": 3,
+      "drivers": ["Servicer-side execution dependency", "Manual checklist tracking"]
+    },
+    {
+      "id": "R-009",
+      "process_id": "P-004",
+      "l1": "Technology Risk",
+      "l2": "Data Migration",
+      "statement": "Loan-level data corrupted or dropped during servicing-system migration between servicers.",
+      "impact": 4,
+      "likelihood": 2,
+      "drivers": ["Incompatible servicer data formats", "Large single-event portfolios"]
+    },
+    {
+      "id": "R-010",
+      "process_id": "P-001",
+      "l1": "Technology Risk",
+      "l2": "System Availability",
+      "statement": "Extended outage of the automated underwriting system halts loan acquisition pipeline.",
+      "impact": 3,
+      "likelihood": 2,
+      "drivers": ["Aging platform components", "Peak-volume stress"]
+    }
+  ]
+}

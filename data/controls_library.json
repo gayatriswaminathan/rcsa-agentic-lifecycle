@@ -1,0 +1,24 @@
+{
+  "source": "Internal GRC control library (synthetic)",
+  "effectiveness_scale": {
+    "Effective": 0.4,
+    "Partially Effective": 0.7,
+    "Ineffective": 1.0
+  },
+  "controls": [
+    { "id": "C-101", "risk_ids": ["R-001"], "name": "Automated loan-data validation rules at delivery", "type": "Preventive", "automation": "Automated", "effectiveness": "Effective", "last_tested": "2026-05-14" },
+    { "id": "C-102", "risk_ids": ["R-001"], "name": "Post-purchase QC sampling review", "type": "Detective", "automation": "Manual", "effectiveness": "Partially Effective", "last_tested": "2026-03-30" },
+    { "id": "C-103", "risk_ids": ["R-002"], "name": "Quarterly model performance monitoring vs. champion benchmarks", "type": "Detective", "automation": "Semi-automated", "effectiveness": "Effective", "last_tested": "2026-06-20" },
+    { "id": "C-104", "risk_ids": ["R-002"], "name": "Annual independent model validation", "type": "Detective", "automation": "Manual", "effectiveness": "Effective", "last_tested": "2025-11-02" },
+    { "id": "C-105", "risk_ids": ["R-003"], "name": "Fair-lending statistical testing of underwriting outcomes", "type": "Detective", "automation": "Semi-automated", "effectiveness": "Partially Effective", "last_tested": "2026-04-18" },
+    { "id": "C-106", "risk_ids": ["R-004"], "name": "Monthly counterparty financial-condition scorecard with early-warning triggers", "type": "Detective", "automation": "Semi-automated", "effectiveness": "Partially Effective", "last_tested": "2026-06-01" },
+    { "id": "C-107", "risk_ids": ["R-004"], "name": "Collateral / recourse requirements for lower-rated counterparties", "type": "Preventive", "automation": "Manual", "effectiveness": "Effective", "last_tested": "2026-02-12" },
+    { "id": "C-108", "risk_ids": ["R-005"], "name": "Review-cycle SLA dashboard with escalation to management", "type": "Detective", "automation": "Automated", "effectiveness": "Partially Effective", "last_tested": "2026-05-22" },
+    { "id": "C-109", "risk_ids": ["R-006"], "name": "Automated reconciliation of disclosure output to source loan data", "type": "Detective", "automation": "Automated", "effectiveness": "Effective", "last_tested": "2026-06-28" },
+    { "id": "C-110", "risk_ids": ["R-006"], "name": "Pre-publication four-eyes review of material pool changes", "type": "Preventive", "automation": "Manual", "effectiveness": "Partially Effective", "last_tested": "2026-06-28" },
+    { "id": "C-111", "risk_ids": ["R-007"], "name": "Disclosure batch failover runbook and monthly dry-run", "type": "Corrective", "automation": "Manual", "effectiveness": "Ineffective", "last_tested": "2026-01-15" },
+    { "id": "C-112", "risk_ids": ["R-008"], "name": "Servicing-transfer readiness checklist gated approval", "type": "Preventive", "automation": "Semi-automated", "effectiveness": "Effective", "last_tested": "2026-04-09" },
+    { "id": "C-113", "risk_ids": ["R-009"], "name": "Loan-level record-count and balance reconciliation post-migration", "type": "Detective", "automation": "Automated", "effectiveness": "Effective", "last_tested": "2026-04-09" },
+    { "id": "C-114", "risk_ids": ["R-010"], "name": "AUS high-availability failover with quarterly DR test", "type": "Corrective", "automation": "Automated", "effectiveness": "Effective", "last_tested": "2026-05-31" }
+  ]
+}

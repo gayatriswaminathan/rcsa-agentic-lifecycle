@@ -1,0 +1,9 @@
+[project]
+name = "rcsa-agentic-lifecycle"
+version = "0.1.0"
+description = "Autonomous agentic RCSA lifecycle with human-in-the-loop controls, built on Omnigent"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["rcsa*"]
