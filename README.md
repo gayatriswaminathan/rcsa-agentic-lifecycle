@@ -8,39 +8,7 @@ A central orchestrator agent manages seven specialist sub-agents across the full
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    O[RCSA Orchestrator Agent<br/>decision logic · escalation · human-in-the-loop]
-
-    subgraph lifecycle [Seven-stage lifecycle]
-        direction LR
-        A1[1 Ingestion Agent<br/>identify risks] --> A2[2 Control Mapper<br/>map GRC controls]
-        A2 --> A3[3 Inherent Risk Agent<br/>5x5 scoring]
-        A3 --> A4[4 Residual Risk Agent<br/>effectiveness-adjusted]
-        A4 --> A5[5 Issue Trigger Agent<br/>threshold breaches]
-        A5 --> A6[6 Insight Agent<br/>explainable synthesis]
-        A6 --> A7[7 Monitoring Agent<br/>KRIs · reg signals]
-        A7 -.targeted refresh.-> A1
-    end
-
-    O --> lifecycle
-
-    subgraph det [Deterministic core - no LLM]
-        S[Scoring engine<br/>rcsa/scoring.py]
-        D[(Synthetic data<br/>processes · risks · controls · KRIs)]
-    end
-
-    lifecycle --> S
-    lifecycle --> D
-
-    subgraph hitl [Human validation points]
-        H[Stage gates: approve / challenge / rectify<br/>+ framework-level sign-off policy before persistence]
-    end
-
-    lifecycle --> H
-
-    O --> OUT[output/rcsa_assessment.json<br/>output/rcsa_report.md<br/>output/audit_log.jsonl]
-```
+![RCSA agentic lifecycle architecture](docs/images/architecture.svg)
 
 Each stage pauses for human validation, mirroring how a second-line operational-risk function actually challenges a first-line self-assessment:
 
