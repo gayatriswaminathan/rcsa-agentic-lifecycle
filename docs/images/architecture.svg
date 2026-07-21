@@ -3,118 +3,144 @@
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c5cbf"/>
     </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c9a84f"/>
+    </marker>
   </defs>
 
-  <rect width="960" height="640" fill="#faf9fc"/>
+  <rect width="960" height="640" fill="#ffffff"/>
 
-  <!-- Title bar -->
-  <rect x="24" y="20" width="912" height="46" rx="10" fill="#5b3fa8"/>
-  <text x="480" y="49" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">RCSA Orchestrator Agent — decision logic · escalation · human-in-the-loop across all stages</text>
+  <!-- Orchestrator bar -->
+  <rect x="24" y="20" width="912" height="48" rx="10" fill="#3d2b70"/>
+  <text x="480" y="43" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">RCSA Orchestrator Agent</text>
+  <text x="480" y="61" text-anchor="middle" font-size="12" fill="#cfc4e8">decision logic · escalation · human-in-the-loop control across all seven stages</text>
 
-  <line x1="480" y1="66" x2="480" y2="92" stroke="#7c5cbf" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="480" y1="68" x2="480" y2="94" stroke="#7c5cbf" stroke-width="2" marker-end="url(#arr)"/>
 
   <!-- Lifecycle band -->
-  <rect x="24" y="92" width="912" height="292" rx="12" fill="#ffffff" stroke="#d9d2ea" stroke-width="1.5"/>
-  <text x="44" y="120" font-size="13" font-weight="700" fill="#5b3fa8">SEVEN-STAGE LIFECYCLE</text>
+  <rect x="24" y="94" width="912" height="298" rx="12" fill="#faf9fc" stroke="#d9d2ea" stroke-width="1.5"/>
+  <text x="44" y="121" font-size="12.5" font-weight="700" fill="#5b3fa8">SEVEN-STAGE LIFECYCLE</text>
 
-  <!-- Row 1: stages 1-4 -->
+  <!-- Row 1 -->
   <g font-size="12" text-anchor="middle">
-    <rect x="44" y="136" width="196" height="86" rx="9" fill="#f3effc" stroke="#b9a7e0"/>
-    <text x="142" y="160" font-weight="700" fill="#3d2b70">1 · Ingestion Agent</text>
-    <text x="142" y="180" fill="#5a5470">Ingest documentation,</text>
-    <text x="142" y="196" fill="#5a5470">identify risks per process</text>
-    <text x="142" y="214" font-size="11" fill="#a06a1f">🧍 validate sources &amp; statements</text>
-
-    <rect x="270" y="136" width="196" height="86" rx="9" fill="#f3effc" stroke="#b9a7e0"/>
-    <text x="368" y="160" font-weight="700" fill="#3d2b70">2 · Control Mapper</text>
-    <text x="368" y="180" fill="#5a5470">Map GRC controls,</text>
-    <text x="368" y="196" fill="#5a5470">flag gaps</text>
-    <text x="368" y="214" font-size="11" fill="#a06a1f">🧍 confirm mappings &amp; gaps</text>
-
-    <rect x="496" y="136" width="196" height="86" rx="9" fill="#f3effc" stroke="#b9a7e0"/>
-    <text x="594" y="160" font-weight="700" fill="#3d2b70">3 · Inherent Risk Agent</text>
-    <text x="594" y="180" fill="#5a5470">Standardized 5×5</text>
-    <text x="594" y="196" fill="#5a5470">impact × likelihood scoring</text>
-    <text x="594" y="214" font-size="11" fill="#a06a1f">🧍 validate ratings &amp; assumptions</text>
-
-    <rect x="722" y="136" width="196" height="86" rx="9" fill="#f3effc" stroke="#b9a7e0"/>
-    <text x="820" y="160" font-weight="700" fill="#3d2b70">4 · Residual Risk Agent</text>
-    <text x="820" y="180" fill="#5a5470">Adjust for control</text>
-    <text x="820" y="196" fill="#5a5470">effectiveness</text>
-    <text x="820" y="214" font-size="11" fill="#a06a1f">🧍 challenge the drivers</text>
+    <g transform="translate(44,136)">
+      <rect width="196" height="94" rx="9" fill="#ffffff" stroke="#b9a7e0" stroke-width="1.5"/>
+      <text x="98" y="24" font-weight="700" fill="#3d2b70">1 · Ingest &amp; Identify</text>
+      <text x="98" y="44" fill="#5a5470">draft risk register from</text>
+      <text x="98" y="60" fill="#5a5470">process documentation</text>
+      <rect x="28" y="70" width="140" height="17" rx="8.5" fill="#fdf7ec" stroke="#e3c98f"/>
+      <text x="98" y="82.5" font-size="10.5" font-weight="600" fill="#a06a1f">HUMAN GATE · sources</text>
+    </g>
+    <g transform="translate(270,136)">
+      <rect width="196" height="94" rx="9" fill="#ffffff" stroke="#b9a7e0" stroke-width="1.5"/>
+      <text x="98" y="24" font-weight="700" fill="#3d2b70">2 · Map Controls</text>
+      <text x="98" y="44" fill="#5a5470">link GRC controls to risks,</text>
+      <text x="98" y="60" fill="#5a5470">flag unmitigated gaps</text>
+      <rect x="28" y="70" width="140" height="17" rx="8.5" fill="#fdf7ec" stroke="#e3c98f"/>
+      <text x="98" y="82.5" font-size="10.5" font-weight="600" fill="#a06a1f">HUMAN GATE · mappings</text>
+    </g>
+    <g transform="translate(496,136)">
+      <rect width="196" height="94" rx="9" fill="#ffffff" stroke="#b9a7e0" stroke-width="1.5"/>
+      <text x="98" y="24" font-weight="700" fill="#3d2b70">3 · Inherent Risk</text>
+      <text x="98" y="44" fill="#5a5470">standardized 5×5 scoring,</text>
+      <text x="98" y="60" fill="#5a5470">drivers explained</text>
+      <rect x="28" y="70" width="140" height="17" rx="8.5" fill="#fdf7ec" stroke="#e3c98f"/>
+      <text x="98" y="82.5" font-size="10.5" font-weight="600" fill="#a06a1f">HUMAN GATE · ratings</text>
+    </g>
+    <g transform="translate(722,136)">
+      <rect width="196" height="94" rx="9" fill="#ffffff" stroke="#b9a7e0" stroke-width="1.5"/>
+      <text x="98" y="24" font-weight="700" fill="#3d2b70">4 · Residual Risk</text>
+      <text x="98" y="44" fill="#5a5470">adjusted for control</text>
+      <text x="98" y="60" fill="#5a5470">effectiveness</text>
+      <rect x="28" y="70" width="140" height="17" rx="8.5" fill="#fdf7ec" stroke="#e3c98f"/>
+      <text x="98" y="82.5" font-size="10.5" font-weight="600" fill="#a06a1f">HUMAN GATE · challenge</text>
+    </g>
   </g>
 
   <g stroke="#7c5cbf" stroke-width="2">
-    <line x1="240" y1="179" x2="268" y2="179" marker-end="url(#arr)"/>
-    <line x1="466" y1="179" x2="494" y2="179" marker-end="url(#arr)"/>
-    <line x1="692" y1="179" x2="720" y2="179" marker-end="url(#arr)"/>
+    <line x1="240" y1="183" x2="268" y2="183" marker-end="url(#arr)"/>
+    <line x1="466" y1="183" x2="494" y2="183" marker-end="url(#arr)"/>
+    <line x1="692" y1="183" x2="720" y2="183" marker-end="url(#arr)"/>
   </g>
 
-  <!-- wrap connector from 4 to 5 -->
-  <path d="M 820 222 L 820 248 L 142 248 L 142 268" fill="none" stroke="#7c5cbf" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- wrap 4 -> 5 -->
+  <path d="M 820 230 L 820 250 L 142 250 L 142 270" fill="none" stroke="#7c5cbf" stroke-width="2" marker-end="url(#arr)"/>
 
-  <!-- Row 2: stages 5-7 -->
+  <!-- Row 2 -->
   <g font-size="12" text-anchor="middle">
-    <rect x="44" y="272" width="196" height="86" rx="9" fill="#f3effc" stroke="#b9a7e0"/>
-    <text x="142" y="296" font-weight="700" fill="#3d2b70">5 · Issue Trigger Agent</text>
-    <text x="142" y="316" fill="#5a5470">Threshold breaches →</text>
-    <text x="142" y="332" fill="#5a5470">auto-drafted issues</text>
-    <text x="142" y="350" font-size="11" fill="#a06a1f">🧍 approve severity &amp; actions</text>
-
-    <rect x="270" y="272" width="196" height="86" rx="9" fill="#f3effc" stroke="#b9a7e0"/>
-    <text x="368" y="296" font-weight="700" fill="#3d2b70">6 · Insight Agent</text>
-    <text x="368" y="316" fill="#5a5470">Explainable synthesis,</text>
-    <text x="368" y="332" fill="#5a5470">board-ready insights</text>
-    <text x="368" y="350" font-size="11" fill="#a06a1f">🧍 sign off before finalization</text>
-
-    <rect x="496" y="272" width="196" height="86" rx="9" fill="#f3effc" stroke="#b9a7e0"/>
-    <text x="594" y="296" font-weight="700" fill="#3d2b70">7 · Monitoring Agent</text>
-    <text x="594" y="316" fill="#5a5470">KRIs · regulatory signals →</text>
-    <text x="594" y="332" fill="#5a5470">targeted refresh triggers</text>
-    <text x="594" y="350" font-size="11" fill="#a06a1f">🧍 prioritize next steps</text>
-
-    <rect x="722" y="272" width="196" height="86" rx="9" fill="#fdf7ec" stroke="#e3c98f"/>
-    <text x="820" y="302" font-weight="700" fill="#7a5a1a">Dynamic refresh loop</text>
-    <text x="820" y="322" fill="#5a5470">breached KRIs re-open only</text>
-    <text x="820" y="338" fill="#5a5470">the affected risks (→ stage 1)</text>
+    <g transform="translate(44,274)">
+      <rect width="196" height="94" rx="9" fill="#ffffff" stroke="#b9a7e0" stroke-width="1.5"/>
+      <text x="98" y="24" font-weight="700" fill="#3d2b70">5 · Trigger Issues</text>
+      <text x="98" y="44" fill="#5a5470">appetite breaches become</text>
+      <text x="98" y="60" fill="#5a5470">draft issues with actions</text>
+      <rect x="28" y="70" width="140" height="17" rx="8.5" fill="#fdf7ec" stroke="#e3c98f"/>
+      <text x="98" y="82.5" font-size="10.5" font-weight="600" fill="#a06a1f">HUMAN GATE · severity</text>
+    </g>
+    <g transform="translate(270,274)">
+      <rect width="196" height="94" rx="9" fill="#ffffff" stroke="#b9a7e0" stroke-width="1.5"/>
+      <text x="98" y="24" font-weight="700" fill="#3d2b70">6 · Synthesize</text>
+      <text x="98" y="44" fill="#5a5470">explainable, board-ready</text>
+      <text x="98" y="60" fill="#5a5470">insights and themes</text>
+      <rect x="28" y="70" width="140" height="17" rx="8.5" fill="#fdf7ec" stroke="#e3c98f"/>
+      <text x="98" y="82.5" font-size="10.5" font-weight="600" fill="#a06a1f">HUMAN GATE · sign-off</text>
+    </g>
+    <g transform="translate(496,274)">
+      <rect width="196" height="94" rx="9" fill="#ffffff" stroke="#b9a7e0" stroke-width="1.5"/>
+      <text x="98" y="24" font-weight="700" fill="#3d2b70">7 · Monitor &amp; Refresh</text>
+      <text x="98" y="44" fill="#5a5470">KRIs and regulatory signals</text>
+      <text x="98" y="60" fill="#5a5470">drive targeted reassessment</text>
+      <rect x="28" y="70" width="140" height="17" rx="8.5" fill="#fdf7ec" stroke="#e3c98f"/>
+      <text x="98" y="82.5" font-size="10.5" font-weight="600" fill="#a06a1f">HUMAN GATE · priorities</text>
+    </g>
+    <g transform="translate(722,274)">
+      <rect width="196" height="94" rx="9" fill="#fdf7ec" stroke="#e3c98f" stroke-width="1.5"/>
+      <text x="98" y="28" font-weight="700" fill="#7a5a1a">Continuous loop</text>
+      <text x="98" y="50" fill="#5a4a42">breached indicators re-open</text>
+      <text x="98" y="66" fill="#5a4a42">only the affected risks —</text>
+      <text x="98" y="82" fill="#5a4a42">no full-cycle redo</text>
+    </g>
   </g>
 
   <g stroke="#7c5cbf" stroke-width="2">
-    <line x1="240" y1="315" x2="268" y2="315" marker-end="url(#arr)"/>
-    <line x1="466" y1="315" x2="494" y2="315" marker-end="url(#arr)"/>
+    <line x1="240" y1="321" x2="268" y2="321" marker-end="url(#arr)"/>
+    <line x1="466" y1="321" x2="494" y2="321" marker-end="url(#arr)"/>
   </g>
-  <line x1="692" y1="315" x2="720" y2="315" stroke="#c9a84f" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+  <line x1="692" y1="321" x2="720" y2="321" stroke="#c9a84f" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrg)"/>
 
-  <!-- Bottom row: three pillars -->
+  <!-- Pillars -->
   <g stroke="#9a8cc4" stroke-width="1.5">
-    <line x1="200" y1="384" x2="200" y2="412"/>
-    <line x1="480" y1="384" x2="480" y2="412"/>
-    <line x1="760" y1="384" x2="760" y2="412"/>
+    <line x1="200" y1="392" x2="200" y2="420"/>
+    <line x1="480" y1="392" x2="480" y2="420"/>
+    <line x1="760" y1="392" x2="760" y2="420"/>
   </g>
 
   <g font-size="12" text-anchor="middle">
-    <rect x="44" y="414" width="280" height="120" rx="10" fill="#eef4ee" stroke="#9dbb9d"/>
-    <text x="184" y="442" font-weight="700" font-size="13" fill="#2e5230">Deterministic core — no LLM</text>
-    <text x="184" y="466" fill="#4a5a4a">rcsa/scoring.py · 5×5 matrix</text>
-    <text x="184" y="484" fill="#4a5a4a">control-effectiveness factors</text>
-    <text x="184" y="502" fill="#4a5a4a">same inputs → same outputs,</text>
-    <text x="184" y="520" fill="#4a5a4a">reproducible &amp; examinable</text>
-
-    <rect x="340" y="414" width="280" height="120" rx="10" fill="#fdf3ee" stroke="#d8a88e"/>
-    <text x="480" y="442" font-weight="700" font-size="13" fill="#77401f">Human validation points</text>
-    <text x="480" y="466" fill="#5a4a42">7 stage gates: approve /</text>
-    <text x="480" y="484" fill="#5a4a42">challenge / rectify</text>
-    <text x="480" y="502" fill="#5a4a42">+ 1 hard gate enforced by the</text>
-    <text x="480" y="520" fill="#5a4a42">framework before persistence</text>
-
-    <rect x="636" y="414" width="280" height="120" rx="10" fill="#eef1f6" stroke="#93a5c4"/>
-    <text x="776" y="442" font-weight="700" font-size="13" fill="#263a5e">Outputs &amp; evidence</text>
-    <text x="776" y="466" fill="#414d61">rcsa_assessment.json</text>
-    <text x="776" y="484" fill="#414d61">rcsa_report.md (board-style)</text>
-    <text x="776" y="502" fill="#414d61">audit_log.jsonl — every agent</text>
-    <text x="776" y="520" fill="#414d61">action, timestamped</text>
+    <g transform="translate(44,422)">
+      <rect width="280" height="120" rx="10" fill="#eef4ee" stroke="#9dbb9d" stroke-width="1.5"/>
+      <text x="140" y="28" font-weight="700" font-size="13" fill="#2e5230">Deterministic scoring — no LLM</text>
+      <text x="140" y="52" fill="#4a5a4a">5×5 matrix · control-effectiveness factors</text>
+      <text x="140" y="70" fill="#4a5a4a">same inputs, same outputs — every</text>
+      <text x="140" y="88" fill="#4a5a4a">number reproducible by hand</text>
+      <text x="140" y="108" font-size="11" fill="#6a7a6a">rcsa/scoring.py</text>
+    </g>
+    <g transform="translate(340,422)">
+      <rect width="280" height="120" rx="10" fill="#fdf7ec" stroke="#e3c98f" stroke-width="1.5"/>
+      <text x="140" y="28" font-weight="700" font-size="13" fill="#7a5a1a">Human in the lead</text>
+      <text x="140" y="52" fill="#5a4a42">seven stage gates: approve, challenge,</text>
+      <text x="140" y="70" fill="#5a4a42">or send back — plus one hard gate</text>
+      <text x="140" y="88" fill="#5a4a42">enforced by the framework before saving</text>
+      <text x="140" y="108" font-size="11" fill="#8a7a5a">rcsa/policies.py</text>
+    </g>
+    <g transform="translate(636,422)">
+      <rect width="280" height="120" rx="10" fill="#eef1f6" stroke="#93a5c4" stroke-width="1.5"/>
+      <text x="140" y="28" font-weight="700" font-size="13" fill="#263a5e">Evidence for reviewers</text>
+      <text x="140" y="52" fill="#414d61">board-style report · structured record</text>
+      <text x="140" y="70" fill="#414d61">audit log of every agent action,</text>
+      <text x="140" y="88" fill="#414d61">timestamped</text>
+      <text x="140" y="108" font-size="11" fill="#5a6a8a">output/</text>
+    </g>
   </g>
 
-  <text x="480" y="576" text-anchor="middle" font-size="12" fill="#6b6480">Built on Omnigent (open-source agent meta-harness) · agents reason and explain — the deterministic engine owns every number</text>
-  <text x="480" y="600" text-anchor="middle" font-size="12" fill="#6b6480">🧍 = human validation point · synthetic mortgage-operations data throughout</text>
+  <text x="480" y="584" text-anchor="middle" font-size="12" fill="#6b6480">Agents reason and explain · the deterministic engine owns every number · humans own every decision</text>
+  <text x="480" y="606" text-anchor="middle" font-size="12" fill="#6b6480">Built on Omnigent (open-source agent meta-harness) + Claude · synthetic mortgage-operations data</text>
 </svg>
