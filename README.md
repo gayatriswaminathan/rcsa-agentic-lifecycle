@@ -65,7 +65,8 @@ Each stage pauses for human validation, mirroring how a second-line operational-
 ## Quick start — mock mode (no LLM, no setup)
 
 ```bash
-git clone <this repo> && cd RCSA
+git clone https://github.com/gayatriswaminathan/rcsa-agentic-lifecycle.git
+cd rcsa-agentic-lifecycle
 python3 -m rcsa.pipeline            # interactive: approve each stage gate
 python3 -m rcsa.pipeline --auto     # demo: auto-approve all gates
 ```
